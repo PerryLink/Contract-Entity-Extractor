@@ -1,0 +1,33 @@
+[tool.poetry]
+name = "contract-entity-extractor"
+version = "0.1.0"
+description = "从PDF合同中自动提取关键实体信息的CLI工具"
+authors = ["PerryLink <novelnexusai@outlook.com>"]
+license = "Apache-2.0"
+readme = "README.md"
+packages = [{include = "contract_entity_extractor", from = "src"}]
+
+[tool.poetry.dependencies]
+python = "^3.9"
+pdfplumber = "^0.10.0"
+rich = "^13.7.0"
+typer = "^0.9.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^7.4.0"
+pytest-cov = "^4.1.0"
+black = "^23.12.0"
+ruff = "^0.1.0"
+
+[tool.poetry.scripts]
+contract-extract = "contract_entity_extractor.cli:app"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.black]
+line-length = 100
+
+[tool.ruff]
+line-length = 100
