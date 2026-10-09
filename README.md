@@ -23,7 +23,8 @@ A CLI tool that automatically extracts key entity information from Chinese PDF c
 **Install via pip:**
 
 ```bash
-pip install contract-entity-extractor
+pip install "git+https://github.com/PerryLink/Contract-Entity-Extractor.git"
+# (installs from source; not yet on PyPI)
 ```
 
 **Install from source with Poetry:**
@@ -138,7 +139,8 @@ This project is licensed under the Apache 2.0 License. Copyright 2026 Chance Dea
 **通过 pip 安装：**
 
 ```bash
-pip install contract-entity-extractor
+pip install "git+https://github.com/PerryLink/Contract-Entity-Extractor.git"
+# （PyPI 未发布，源码直装）
 ```
 
 **从源码使用 Poetry 安装：**
