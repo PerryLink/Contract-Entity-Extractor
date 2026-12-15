@@ -11,6 +11,18 @@ def validate_pdf(file_path: str) -> bool:
     return path.exists() and path.suffix.lower() == '.pdf'
 
 
+def collect_pdf_files(directory: str) -> List[str]:
+    """递归收集目录下的 PDF 文件，按路径排序返回。"""
+    root = Path(directory)
+    if not root.is_dir():
+        return []
+    return sorted(
+        str(path)
+        for path in root.rglob('*')
+        if path.is_file() and path.suffix.lower() == '.pdf'
+    )
+
+
 def export_to_csv(entities: List[ContractEntity], output_path: str):
     """导出为CSV文件"""
     with open(output_path, 'w', encoding='utf-8-sig', newline='') as f:

@@ -2,15 +2,15 @@ import re
 
 # 甲方/乙方提取模式
 PARTY_A_PATTERNS = [
-    re.compile(r'甲方[：:]\s*([^\n（(]+?)(?:\s|$|（|\(|甲方)'),
-    re.compile(r'甲方名称[：:]\s*([^\n]+?)(?:\s|$)'),
-    re.compile(r'甲\s*方[：:]\s*([^\n]+?)(?:\s|$)'),
+    re.compile(r'甲方[：:]\s*([^\n（(]+?)(?=[ \t]*(?:[（(]|甲方|乙方)|\n|$)'),
+    re.compile(r'甲方名称[：:]\s*([^\n（(]+?)(?=[ \t]*(?:[（(]|甲方|乙方)|\n|$)'),
+    re.compile(r'甲\s*方[：:]\s*([^\n（(]+?)(?=[ \t]*(?:[（(]|甲方|乙方)|\n|$)'),
 ]
 
 PARTY_B_PATTERNS = [
-    re.compile(r'乙方[：:]\s*([^\n（(]+?)(?:\s|$|（|\(|乙方)'),
-    re.compile(r'乙方名称[：:]\s*([^\n]+?)(?:\s|$)'),
-    re.compile(r'乙\s*方[：:]\s*([^\n]+?)(?:\s|$)'),
+    re.compile(r'乙方[：:]\s*([^\n（(]+?)(?=[ \t]*(?:[（(]|甲方|乙方)|\n|$)'),
+    re.compile(r'乙方名称[：:]\s*([^\n（(]+?)(?=[ \t]*(?:[（(]|甲方|乙方)|\n|$)'),
+    re.compile(r'乙\s*方[：:]\s*([^\n（(]+?)(?=[ \t]*(?:[（(]|甲方|乙方)|\n|$)'),
 ]
 
 # 金额提取模式
@@ -24,7 +24,10 @@ AMOUNT_PATTERNS = [
 CONTRACT_DATE_PATTERNS = [
     re.compile(r'签订日期[：:]\s*(\d{4}年\d{1,2}月\d{1,2}日)'),
     re.compile(r'签订日期[：:]\s*(\d{4}[-/]\d{1,2}[-/]\d{1,2})'),
-    re.compile(r'(\d{4}年\d{1,2}月\d{1,2}日)'),
+    # Contextual fallbacks: do not turn unrelated dates (e.g. 生效日期) into
+    # the signing date.
+    re.compile(r'(?:签订|签署|签约)(?:日期)?\s*[：:为]?\s*(?:于\s*)?(\d{4}年\d{1,2}月\d{1,2}日)'),
+    re.compile(r'(?:于\s*)?(\d{4}年\d{1,2}月\d{1,2}日)\s*(?:签订|签署|签约)'),
 ]
 
 START_DATE_PATTERNS = [

@@ -12,7 +12,7 @@ A CLI tool that automatically extracts key entity information from Chinese PDF c
 ## Features
 
 - Extracts key entities from Chinese PDF contracts: party names, contract amount, signing date, and penalty clauses
-- Supports single-file and batch directory processing
+- Supports single-file, multiple-file, and recursive directory processing
 - Exports results to CSV or JSON for downstream analysis
 - Displays results in a formatted Rich table in the terminal
 - Regex-based pattern matching with configurable patterns via `patterns.py`
@@ -43,9 +43,13 @@ poetry install
 contract-extract contract.pdf
 ```
 
-**Batch process all PDFs in a directory:**
+**Batch process PDFs:**
 
 ```bash
+# All PDFs in a directory (recursively)
+contract-extract ./contracts/
+
+# Or list files explicitly
 contract-extract contract1.pdf contract2.pdf contract3.pdf
 ```
 
@@ -60,6 +64,9 @@ contract-extract *.pdf --output results.csv --format csv
 ```bash
 contract-extract *.pdf --output results.json --format json
 ```
+
+`csv` and `json` formats require `--output`; invalid formats or a missing output
+path exit with code 2.
 
 **Sample output:**
 
@@ -128,7 +135,7 @@ This project is licensed under the Apache 2.0 License. Copyright 2026 Chance Dea
 ## 功能特性
 
 - 从中文 PDF 合同中提取关键实体：甲方、乙方、合同金额、签订日期及违约条款
-- 支持单文件处理和批量目录处理
+- 支持单文件、多文件以及递归目录处理
 - 支持将结果导出为 CSV 或 JSON 格式，便于后续分析
 - 在终端以 Rich 格式化表格展示提取结果
 - 基于正则表达式的模式匹配，可通过 `patterns.py` 自定义配置
@@ -159,9 +166,13 @@ poetry install
 contract-extract contract.pdf
 ```
 
-**批量处理目录下所有 PDF：**
+**批量处理 PDF：**
 
 ```bash
+# 递归处理目录下所有 PDF
+contract-extract ./contracts/
+
+# 或显式列出多个文件
 contract-extract contract1.pdf contract2.pdf contract3.pdf
 ```
 
@@ -176,6 +187,8 @@ contract-extract *.pdf --output results.csv --format csv
 ```bash
 contract-extract *.pdf --output results.json --format json
 ```
+
+`csv` / `json` 格式必须指定 `--output`；格式非法或缺少输出路径时会以退出码 2 结束。
 
 **示例输出：**
 
